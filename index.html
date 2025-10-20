@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>20/10 - Chúc mừng Phụ Nữ Việt Nam</title>
+  <meta name="description" content="Trang chúc mừng 20/10 với trò chơi khủng long dễ thương!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>20/10 - Yêu thương gửi đến một nửa thế giới</h1>
+    <p class="subtitle">Chúc các bạn gái, mẹ, bà, em gái luôn xinh đẹp, mạnh mẽ và hạnh phúc!</p>
+  </header>
+
+  <main class="container">
+    <section id="greetings" class="card-grid"></section>
+
+    <section id="game-section" class="game-section card">
+      <div class="game-header">
+        <h2>Chạy cùng Dino đáng yêu</h2>
+        <div class="controls">Nhấn phím Space / ↑ để nhảy • Nhấn R để chơi lại</div>
+      </div>
+      <canvas id="game" width="720" height="260" aria-label="Trò chơi Dino 2D dễ thương" tabindex="0"></canvas>
+      <div class="hud">
+        <div class="score">Điểm: <span id="score">0</span></div>
+        <button id="restart" class="btn" hidden>Chơi lại</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>Gửi tặng 20/10 với nhiều yêu thương 💖</span>
+  </footer>
+
+  <script src="/game.js"></script>
+  <script src="/greetings.js"></script>
+</body>
+</html>
