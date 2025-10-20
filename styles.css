@@ -1,0 +1,91 @@
+/* Fonts: Grandstander (cute headings), Inter (body) */
+:root {
+  --bg: #fff7fb;
+  --card: #ffffff;
+  --ink: #2b2b2b;
+  --muted: #6b6b6b;
+  --primary: #ff72b6;
+  --primary-700: #ff4c9f;
+  --accent: #8cd1ff;
+  --success: #6bdba6;
+  --shadow: 0 10px 30px rgba(255, 114, 182, 0.15);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background: radial-gradient(1200px 800px at 80% -10%, #ffe1f0, transparent 50%),
+              radial-gradient(1000px 700px at -10% 10%, #e2f3ff, transparent 40%),
+              var(--bg);
+}
+.container {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 20px;
+}
+header h1 {
+  font-family: Grandstander, cursive;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-align: center;
+  font-size: clamp(26px, 4vw, 42px);
+  margin: 24px 0 8px;
+}
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+  border: 2px dashed #ffd0e6;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-family: Grandstander, cursive;
+  color: var(--primary-700);
+}
+.tag .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px rgba(255, 114, 182, 0.15);
+}
+.card p { margin: 10px 0 0; line-height: 1.6; }
+
+/* Game */
+.game-section { margin-top: 28px; }
+.game-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.game-header h2 { font-family: Grandstander, cursive; margin: 0; font-size: clamp(20px, 3vw, 28px); }
+.controls { color: var(--muted); font-size: 14px; }
+#game { width: 100%; max-width: 100%; background: linear-gradient(#fff8fc, #fdfdfd); border-radius: 12px; border: 2px solid #ffd0e6; display: block; }
+.hud { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.score { font-weight: 700; }
+.btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 999px; cursor: pointer; box-shadow: var(--shadow); font-weight: 700; }
+.btn:hover { background: var(--primary-700); }
+.footer { text-align: center; opacity: .8; margin: 30px auto; }
+
+/* Confetti hearts */
+.heart { position: fixed; top: -10px; pointer-events: none; font-size: 14px; animation: fall 4s linear forwards; }
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0.7; }
+}
+
+/* Responsive tweaks */
+@media (max-width: 560px) {
+  .controls { display: none; }
+  .hud { gap: 10px; }
+}
